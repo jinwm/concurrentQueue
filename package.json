@@ -1,0 +1,39 @@
+{
+  "name": "@jinwm/concurrentqueue",
+  "version": "1.1.0",
+  "main": "dist/concurrentqueue.cjs.js",
+  "module": "dist/concurrentqueue.esm.js",
+  "unpkg": "dist/concurrentqueue.umd.js",
+  "exports": {
+    ".": {
+      "import": "./dist/concurrentqueue.esm.js",
+      "require": "./dist/concurrentqueue.cjs.js"
+    }
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "JINWM <jinwming@qq.com>",
+  "license": "ISC",
+  "description": "并发队列控制器",
+  "keywords": [
+    "concurrent",
+    "queue",
+    "promise",
+    "async",
+    "concurrency",
+    "task-queue",
+    "async-queue",
+    "并发队列"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "@rollup/plugin-babel": "^7.0.0",
+    "express": "^5.2.1",
+    "rollup": "^2.80.0",
+    "rollup-plugin-terser": "^7.0.2"
+  }
+}

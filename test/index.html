@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ConcurrentQueue Demo</title>
+  <script src="../index.js"></script>
+</head>
+
+<body>
+  <button id="btn">request</button>
+  <script>
+    const btn = document.querySelector('#btn');
+    const queue = new ConcurrentQueue({ concurrency: 6 });
+
+    // const request = (url) => {
+    //   return new Promise((resolve, reject) => {
+    //     fetch(url).then(res=>res.json()).then(res => {
+    //       resolve(res);
+    //     }).catch(err => {
+    //       reject(err);
+    //     })
+    //   })
+    // }
+
+    // function mockRequest() {
+    //   return queue.run(() => request('http://localhost:5501'));
+    // }
+
+    const request = ({ url }) => queue.run(() => {
+      return new Promise((resolve, reject) => {
+        fetch(url).then(res => res.json()).then(res => {
+          resolve(res);
+        }).catch(err => {
+          reject(err);
+        })
+      })
+    })
+
+    const request1 = () => request({ url: 'http://localhost:5501' });
+
+    const request2 = () => request({ url: 'http://localhost:5501/2' });
+
+    btn.addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) {
+        request1().then(res => {
+          console.log(res);
+        });
+        request2().then(res => {
+          console.log(res);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
